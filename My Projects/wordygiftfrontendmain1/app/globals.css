@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Primary Colors */
+  --magenta-600: #d13f8b;
+  --magenta-500: #e85ba8;
+  --magenta-400: #f07bc4;
+  --magenta-200: #f5c5e0;
+  --magenta-100: #fae5f0;
+  --magenta-50: #fdf2f8;
+
+  /* Sky Blue Colors */
+  --sky-500: #40b5e0;
+  --sky-400: #6bc7e8;
+  --sky-200: #b8e5f5;
+  --sky-100: #d9f0fa;
+  --sky-50: #eef8fd;
+
+  /* Neutrals */
+  --background: #ffffff;
+  --foreground: #1f2937;
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --popover: #ffffff;
+  --popover-foreground: #1f2937;
+  --primary: #d13f8b;
+  --primary-foreground: #ffffff;
+  --secondary: #40b5e0;
+  --secondary-foreground: #ffffff;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #d13f8b;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #f3f4f6;
+  --ring: #d13f8b;
+  --chart-1: #d13f8b;
+  --chart-2: #40b5e0;
+  --chart-3: #8b5cf6;
+  --chart-4: #ec4899;
+  --chart-5: #06b6d4;
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1f2937;
+  --sidebar-primary: #d13f8b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #40b5e0;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #d13f8b;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #e85ba8;
+  --primary-foreground: #0f172a;
+  --secondary: #6bc7e8;
+  --secondary-foreground: #0f172a;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #e85ba8;
+  --accent-foreground: #0f172a;
+  --destructive: #f87171;
+  --destructive-foreground: #0f172a;
+  --border: #334155;
+  --input: #1e293b;
+  --ring: #e85ba8;
+  --chart-1: #e85ba8;
+  --chart-2: #6bc7e8;
+  --chart-3: #a78bfa;
+  --chart-4: #f472b6;
+  --chart-5: #22d3ee;
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #e85ba8;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #6bc7e8;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #334155;
+  --sidebar-ring: #e85ba8;
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Tailwind utilities for brand colors */
+@layer utilities {
+  .text-magenta-600 {
+    color: var(--magenta-600);
+  }
+  .text-magenta-500 {
+    color: var(--magenta-500);
+  }
+  .text-sky-500 {
+    color: var(--sky-500);
+  }
+  .text-sky-400 {
+    color: var(--sky-400);
+  }
+  .bg-magenta-600 {
+    background-color: var(--magenta-600);
+  }
+  .bg-magenta-500 {
+    background-color: var(--magenta-500);
+  }
+  .bg-magenta-200 {
+    background-color: var(--magenta-200);
+  }
+  .bg-magenta-100 {
+    background-color: var(--magenta-100);
+  }
+  .bg-sky-500 {
+    background-color: var(--sky-500);
+  }
+  .bg-sky-400 {
+    background-color: var(--sky-400);
+  }
+  .bg-sky-200 {
+    background-color: var(--sky-200);
+  }
+  .bg-sky-100 {
+    background-color: var(--sky-100);
+  }
+  .bg-sky-50 {
+    background-color: var(--sky-50);
+  }
+  .bg-blue-50 {
+    background-color: #f0f9ff;
+  }
+  .border-blue-100 {
+    border-color: #dbeafe;
+  }
+  .from-magenta-600 {
+    --tw-gradient-from: var(--magenta-600);
+  }
+  .from-magenta-500 {
+    --tw-gradient-from: var(--magenta-500);
+  }
+  .from-magenta-200 {
+    --tw-gradient-from: var(--magenta-200);
+  }
+  .from-magenta-100 {
+    --tw-gradient-from: var(--magenta-100);
+  }
+  .from-sky-100 {
+    --tw-gradient-from: var(--sky-100);
+  }
+  .from-sky-200 {
+    --tw-gradient-from: var(--sky-200);
+  }
+  .from-sky-500 {
+    --tw-gradient-from: var(--sky-500);
+  }
+  .from-purple-100 {
+    --tw-gradient-from: #f3e8ff;
+  }
+  .from-blue-50 {
+    --tw-gradient-from: #f0f9ff;
+  }
+  .to-magenta-600 {
+    --tw-gradient-to: var(--magenta-600);
+  }
+  .to-magenta-500 {
+    --tw-gradient-to: var(--magenta-500);
+  }
+  .to-magenta-100 {
+    --tw-gradient-to: var(--magenta-100);
+  }
+  .to-magenta-50 {
+    --tw-gradient-to: var(--magenta-50);
+  }
+  .to-sky-100 {
+    --tw-gradient-to: var(--sky-100);
+  }
+  .to-sky-200 {
+    --tw-gradient-to: var(--sky-200);
+  }
+  .to-sky-500 {
+    --tw-gradient-to: var(--sky-500);
+  }
+  .to-purple-50 {
+    --tw-gradient-to: #faf5ff;
+  }
+  .to-white {
+    --tw-gradient-to: #ffffff;
+  }
+  .hover:from-magenta-700 {
+    --tw-gradient-from: #b8337a;
+  }
+  .hover:to-magenta-600 {
+    --tw-gradient-to: var(--magenta-600);
+  }
+}
